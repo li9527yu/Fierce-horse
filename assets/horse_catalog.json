@@ -1,0 +1,302 @@
+{
+  "total": 20,
+  "generated_at": "2026-04-18T13:40:17",
+  "items": [
+    {
+      "id": "horse-001",
+      "name": "岩蹄",
+      "rarity": "C",
+      "color": "棕色",
+      "breed": "蒙古马",
+      "temperament": "顽固",
+      "accent_detail": "普通皮毛高光和基础像素层次",
+      "feature_summary": "短而结实的四肢，稳定耐力感，适合新手收藏页展示",
+      "features": [
+        "短鬃毛",
+        "敦实站姿",
+        "耐力感"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 棕色蒙古马烈马。整体气质为 顽固，级别为 C级常见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 普通皮毛高光和基础像素层次 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-001-rc.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-002",
+      "name": "夜煤",
+      "rarity": "C",
+      "color": "黑色",
+      "breed": "夸特马",
+      "temperament": "沉稳中带野",
+      "accent_detail": "更整齐的鬃毛层次和轻微高光",
+      "feature_summary": "低调冷静但有爆发潜力，轮廓扎实，适合基础黑马卡面",
+      "features": [
+        "黑亮皮毛",
+        "厚实肩背",
+        "蓄力姿态"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 黑色夸特马烈马。整体气质为 沉稳中带野，级别为 C级常见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更整齐的鬃毛层次和轻微高光 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-002-rc.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-003",
+      "name": "霜铃",
+      "rarity": "C",
+      "color": "白色",
+      "breed": "设特兰矮马",
+      "temperament": "灵巧",
+      "accent_detail": "干净的轮廓边缘和柔和毛色过渡",
+      "feature_summary": "体型更紧凑，动作灵巧轻快，适合可爱型收藏分支",
+      "features": [
+        "小体型",
+        "轻快姿态",
+        "柔和白毛"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 白色设特兰矮马烈马。整体气质为 灵巧，级别为 C级常见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 干净的轮廓边缘和柔和毛色过渡 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-003-rc.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+
+    {
+      "id": "horse-005",
+      "name": "枣火",
+      "rarity": "C",
+      "color": "枣红色",
+      "breed": "汉诺威马",
+      "temperament": "爆发型",
+      "accent_detail": "更清晰的腿部斑纹和适度高光",
+      "feature_summary": "枣红皮毛有温暖力量感，随时准备前冲",
+      "features": [
+        "枣红皮毛",
+        "前倾重心",
+        "冲刺感"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 枣红色汉诺威马烈马。整体气质为 爆发型，级别为 C级常见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更清晰的腿部斑纹和适度高光 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-005-rc.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-006",
+      "name": "斑糖",
+      "rarity": "C",
+      "color": "花斑色",
+      "breed": "阿帕卢萨马",
+      "temperament": "灵巧",
+      "accent_detail": "更有辨识度的斑点纹理和清爽边缘",
+      "feature_summary": "花斑花纹辨识度高，轻巧灵动，适合图鉴前排展示",
+      "features": [
+        "花斑纹理",
+        "轻巧步态",
+        "高辨识度"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 花斑色阿帕卢萨马烈马。整体气质为 灵巧，级别为 C级常见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更有辨识度的斑点纹理和清爽边缘 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-006-rc.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-008",
+      "name": "晨盐",
+      "rarity": "B",
+      "color": "白色",
+      "breed": "利皮扎马",
+      "temperament": "沉稳中带野",
+      "accent_detail": "更精致的像素边缘与肩颈光影层次",
+      "feature_summary": "白色高洁感与隐藏野性并存，适合稀有白马档位",
+      "features": [
+        "高洁轮廓",
+        "肩颈光影",
+        "安静压迫感"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 白色利皮扎马烈马。整体气质为 沉稳中带野，级别为 B级较少见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更精致的像素边缘与肩颈光影层次 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-008-rb.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-009",
+      "name": "铁砂",
+      "rarity": "B",
+      "color": "灰色",
+      "breed": "冰岛马",
+      "temperament": "顽固",
+      "accent_detail": "更丰富的皮毛灰阶和更整洁的鬃毛层次",
+      "feature_summary": "灰色毛流更细腻，体态稳定，适合耐久型收藏线",
+      "features": [
+        "灰阶皮毛",
+        "厚鬃毛",
+        "坚韧气质"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 灰色冰岛马烈马。整体气质为 顽固，级别为 B级较少见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更丰富的皮毛灰阶和更整洁的鬃毛层次 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-009-rb.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-010",
+      "name": "赤陌",
+      "rarity": "B",
+      "color": "枣红色",
+      "breed": "安达卢西亚马",
+      "temperament": "灵巧",
+      "accent_detail": "更细致的腿部纹理和更有层次的高光",
+      "feature_summary": "枣红色更显优雅灵动，适合速度型卡面",
+      "features": [
+        "优雅体态",
+        "高抬前肢",
+        "灵动线条"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 枣红色安达卢西亚马烈马。整体气质为 灵巧，级别为 B级较少见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更细致的腿部纹理和更有层次的高光 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-010-rb.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-011",
+      "name": "铜脊",
+      "rarity": "B",
+      "color": "棕色",
+      "breed": "克莱兹代尔马",
+      "temperament": "沉稳中带野",
+      "accent_detail": "更醒目的背部光影和更强收藏感轮廓",
+      "feature_summary": "重型马体格厚重但仍有野性，适合力量感展示",
+      "features": [
+        "厚重体格",
+        "背部光影",
+        "力量感"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 棕色克莱兹代尔马烈马。整体气质为 沉稳中带野，级别为 B级较少见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更醒目的背部光影和更强收藏感轮廓 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-011-rb.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-012",
+      "name": "碎星",
+      "rarity": "B",
+      "color": "花斑色",
+      "breed": "马瓦里马",
+      "temperament": "爆发型",
+      "accent_detail": "更亮眼的斑纹细节和更有冲击力的眼神高光",
+      "feature_summary": "花斑与独特耳型形成强记忆点，适合进阶收藏",
+      "features": [
+        "内弯耳型",
+        "斑纹冲击",
+        "爆发前倾"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 花斑色马瓦里马烈马。整体气质为 爆发型，级别为 B级较少见。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更亮眼的斑纹细节和更有冲击力的眼神高光 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-012-rb.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-013",
+      "name": "灼岚",
+      "rarity": "A",
+      "color": "枣红色",
+      "breed": "阿拉伯马",
+      "temperament": "爆发型",
+      "accent_detail": "更亮的眼神高光和更有辨识度的鬃毛层次",
+      "feature_summary": "阿拉伯马头颈线条细长，贵气与速度感兼备",
+      "features": [
+        "细长头颈",
+        "锐利眼神",
+        "速度感"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 枣红色阿拉伯马烈马。整体气质为 爆发型，级别为 A级稀有。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更亮的眼神高光和更有辨识度的鬃毛层次 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-013-ra.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-014",
+      "name": "暮帆",
+      "rarity": "A",
+      "color": "黑色",
+      "breed": "汗血马",
+      "temperament": "灵巧",
+      "accent_detail": "更精致的像素边缘处理和更清晰的肌肉线条",
+      "feature_summary": "黑色皮毛带轻微金属反光感，适合高级收藏位",
+      "features": [
+        "修长四肢",
+        "金属感反光",
+        "轻盈敏捷"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 黑色汗血马烈马。整体气质为 灵巧，级别为 A级稀有。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更精致的像素边缘处理和更清晰的肌肉线条 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-014-ra.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+
+    {
+      "id": "horse-017",
+      "name": "砂岚",
+      "rarity": "A",
+      "color": "棕色",
+      "breed": "夏尔马",
+      "temperament": "沉稳中带野",
+      "accent_detail": "更有收藏价值的稀有气质但不夸张",
+      "feature_summary": "体型巨大但气质克制，适合作为力量系高阶卡",
+      "features": [
+        "巨大体型",
+        "克制野性",
+        "稳定压迫感"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 棕色夏尔马烈马。整体气质为 沉稳中带野，级别为 A级稀有。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更有收藏价值的稀有气质但不夸张 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-017-ra.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    },
+    {
+      "id": "horse-018",
+      "name": "霓斑",
+      "rarity": "S",
+      "color": "花斑色",
+      "breed": "阿帕卢萨马",
+      "temperament": "灵巧",
+      "accent_detail": "更鲜明的斑纹组织和更细致的边缘像素处理",
+      "feature_summary": "高级花斑在细节上更丰富，适合视觉焦点型卡面",
+      "features": [
+        "复杂斑纹",
+        "视觉焦点",
+        "灵活体态"
+      ],
+      "prompt": "星露谷风格像素画，2D 游戏马匹展示立绘，主题是一匹用于收藏展示的 花斑色阿帕卢萨马烈马。整体气质为 灵巧，级别为 A级稀有。这匹马需要有清晰的全身轮廓、温暖自然的像素风格、适合网页游戏中的图鉴卡和收集展示。请重点表现这匹马的皮毛颜色、马种体态、鬃毛形态、眼神气质和站姿特征，让玩家一眼看出它和其他马的差异。稀有度表现通过 更鲜明的斑纹组织和更细致的边缘像素处理 来增强，但不要过度奇幻，不要盔甲，不要骑手，不要复杂背景。单马全身，纯净背景，适合后续叠加 UI 卡框，像素细节干净，参考星露谷物语的温暖像素美术气质。",
+      "image_path": "/Users/lee/Desktop/黑客松/wild_horse_pose_game/assets/images/horse-018-ra.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "source_url": "[redacted signed volcengine image url]",
+      "revised_prompt": ""
+    }
+  ]
+}

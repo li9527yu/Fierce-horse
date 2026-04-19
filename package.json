@@ -1,0 +1,10 @@
+{
+  "name": "wild-horse-pose-game",
+  "version": "1.0.0",
+  "description": "Wild Horse Taming - MediaPipe Pose Landmarker local game demo",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

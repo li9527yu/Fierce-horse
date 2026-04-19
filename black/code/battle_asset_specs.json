@@ -1,0 +1,134 @@
+{
+  "backgrounds": [
+    {
+      "id": "bg-001",
+      "name": "晴天草原",
+      "scene_theme": "开阔草原驯马场",
+      "time_of_day": "晴朗正午",
+      "weather": "微风晴天",
+      "terrain_detail": "土路、稀疏灌木、远山和木栅栏"
+    },
+    {
+      "id": "bg-002",
+      "name": "黄昏牧场",
+      "scene_theme": "黄昏牧场驯马路线",
+      "time_of_day": "暖色黄昏",
+      "weather": "干燥微风",
+      "terrain_detail": "土路、低矮栅栏、草垛和远处牧场建筑轮廓"
+    },
+    {
+      "id": "bg-003",
+      "name": "山道峡谷",
+      "scene_theme": "山间峡谷驯马道",
+      "time_of_day": "清晨",
+      "weather": "轻微薄雾",
+      "terrain_detail": "曲折土路、山石、低矮草丛和远山层次"
+    },
+    {
+      "id": "bg-004",
+      "name": "木栅训练场",
+      "scene_theme": "木栅栏包围的驯马训练场",
+      "time_of_day": "午后",
+      "weather": "晴朗干爽",
+      "terrain_detail": "木栅栏、沙地、尘土和远处小型看台"
+    },
+    {
+      "id": "bg-005",
+      "name": "晨雾草地",
+      "scene_theme": "清晨薄雾中的驯马草地",
+      "time_of_day": "晨曦",
+      "weather": "轻雾",
+      "terrain_detail": "草地小径、薄雾层次、矮树和露水感地表"
+    },
+    {
+      "id": "bg-006",
+      "name": "夜训火场",
+      "scene_theme": "夜晚火把照明的驯马训练场",
+      "time_of_day": "夜晚",
+      "weather": "空气干燥",
+      "terrain_detail": "火把、木栅栏、暗色土路和暖色局部照明"
+    }
+  ],
+  "first_person_horses": [
+    {
+      "id": "fp-001",
+      "name": "夜王-中性",
+      "horse_color": "黑色",
+      "horse_breed": "弗里斯兰马",
+      "rarity_grade": "S级极稀有",
+      "temperament": "爆发型",
+      "view_pose": "中性骑乘，马耳前立，头部稳住前方",
+      "scene_hint": "开阔草原驯马场"
+    },
+    {
+      "id": "fp-002",
+      "name": "夜王-左摆",
+      "horse_color": "黑色",
+      "horse_breed": "弗里斯兰马",
+      "rarity_grade": "S级极稀有",
+      "temperament": "爆发型",
+      "view_pose": "战斗中向左剧烈摆动，左侧缰绳更紧，镜头有明显左偏感",
+      "scene_hint": "开阔草原驯马场"
+    },
+    {
+      "id": "fp-003",
+      "name": "夜王-右摆",
+      "horse_color": "黑色",
+      "horse_breed": "弗里斯兰马",
+      "rarity_grade": "S级极稀有",
+      "temperament": "爆发型",
+      "view_pose": "战斗中向右剧烈摆动，右侧缰绳更紧，镜头有明显右偏感",
+      "scene_hint": "开阔草原驯马场"
+    },
+    {
+      "id": "fp-004",
+      "name": "夜王-前冲",
+      "horse_color": "黑色",
+      "horse_breed": "弗里斯兰马",
+      "rarity_grade": "S级极稀有",
+      "temperament": "爆发型",
+      "view_pose": "前冲压低头部，鬃毛向后扬起，缰绳绷紧",
+      "scene_hint": "开阔草原驯马场"
+    },
+    {
+      "id": "fp-005",
+      "name": "云冠-中性",
+      "horse_color": "白色",
+      "horse_breed": "安达卢西亚马",
+      "rarity_grade": "A级稀有",
+      "temperament": "沉稳中带野",
+      "view_pose": "中性骑乘，白色长鬃毛轻微飘动，缰绳自然下垂",
+      "scene_hint": "黄昏牧场驯马路线"
+    },
+    {
+      "id": "fp-006",
+      "name": "苔锋-前冲",
+      "horse_color": "灰色",
+      "horse_breed": "特克马",
+      "rarity_grade": "A级稀有",
+      "temperament": "顽固",
+      "view_pose": "前冲时头部略压低，耳朵后压，缰绳更有紧张感",
+      "scene_hint": "山间峡谷驯马道"
+    },
+    {
+      "id": "fp-007",
+      "name": "灼岚-后仰",
+      "horse_color": "枣红色",
+      "horse_breed": "阿拉伯马",
+      "rarity_grade": "A级稀有",
+      "temperament": "爆发型",
+      "view_pose": "后仰抬头，马耳上扬，额前与鬃毛更突出",
+      "scene_hint": "木栅栏包围的驯马训练场"
+    },
+    {
+      "id": "fp-008",
+      "name": "碎星-左摆",
+      "horse_color": "花斑色",
+      "horse_breed": "马瓦里马",
+      "rarity_grade": "B级较少见",
+      "temperament": "爆发型",
+      "view_pose": "向左摆动，头部斜向左前方，斑纹和内弯耳更明显",
+      "scene_hint": "夜晚火把照明的驯马训练场"
+    }
+  ]
+}

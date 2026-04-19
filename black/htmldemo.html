@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工位驱魔师 HTML Demo</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: rgba(10, 19, 35, 0.78);
+      --panel-strong: rgba(9, 16, 30, 0.94);
+      --line: rgba(164, 199, 255, 0.18);
+      --text: #edf5ff;
+      --muted: #9db2cc;
+      --accent: #78f3db;
+      --accent-2: #ffcb6b;
+      --danger: #ff6d8a;
+      --good: #8dff88;
+      --shadow: 0 24px 90px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(80, 139, 255, 0.22), transparent 35%),
+        radial-gradient(circle at top right, rgba(120, 243, 219, 0.16), transparent 30%),
+        radial-gradient(circle at bottom center, rgba(255, 109, 138, 0.18), transparent 28%),
+        linear-gradient(160deg, #050b16 0%, #0b1425 44%, #101d36 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      width: 38vw;
+      height: 38vw;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      top: -10vw;
+      left: -8vw;
+      background: #1b64ff;
+    }
+
+    body::after {
+      right: -10vw;
+      bottom: -12vw;
+      background: #1cd6b4;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(1200px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 32px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .hero-card,
+    .panel,
+    .battle-shell,
+    .result-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-card {
+      padding: 42px;
+      min-height: calc(100vh - 60px);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(120, 243, 219, 0.12);
+      border: 1px solid rgba(120, 243, 219, 0.25);
+      color: var(--accent);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .title {
+      margin-top: 18px;
+      font-size: clamp(42px, 6vw, 84px);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+
+    .title span {
+      color: var(--accent);
+      text-shadow: 0 0 22px rgba(120, 243, 219, 0.28);
+    }
+
+    .subtitle {
+      margin-top: 18px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .feature-list,
+    .tips-list,
+    .summary-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .feature-item,
+    .tip-item,
+    .summary-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .feature-item strong,
+    .tip-item strong,
+    .summary-item strong {
+      color: var(--text);
+    }
+
+    .cta-row,
+    .action-row,
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      font: inherit;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-action {
+      padding: 14px 22px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7bf0da, #98b9ff);
+      color: #04111a;
+      box-shadow: 0 14px 36px rgba(120, 243, 219, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-action {
+      min-width: 140px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+
+    .btn-action .hint {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .hero-monster {
+      position: relative;
+      min-height: 520px;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.18), transparent 26%),
+        linear-gradient(180deg, rgba(16, 35, 60, 0.9), rgba(8, 14, 26, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .desk {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 10%;
+      height: 14px;
+      background: linear-gradient(90deg, rgba(120, 243, 219, 0.3), rgba(152, 185, 255, 0.5));
+      border-radius: 999px;
+    }
+
+    .monster-figure {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: min(320px, 70%);
+      aspect-ratio: 1;
+      border-radius: 36% 36% 42% 42%;
+      background:
+        radial-gradient(circle at 40% 34%, rgba(255,255,255,0.75), transparent 10%),
+        radial-gradient(circle at 62% 34%, rgba(255,255,255,0.75), transparent 10%),
+        radial-gradient(circle at 50% 65%, rgba(255, 109, 138, 0.3), transparent 20%),
+        linear-gradient(180deg, rgba(255, 109, 138, 0.95), rgba(102, 30, 61, 0.95));
+      box-shadow: 0 22px 90px rgba(255, 109, 138, 0.33);
+      animation: float 3.8s ease-in-out infinite;
+    }
+
+    .monster-figure::before,
+    .monster-figure::after {
+      content: "";
+      position: absolute;
+      top: 28%;
+      width: 22%;
+      height: 16%;
+      border-radius: 50%;
+      background: #0d1828;
+    }
+
+    .monster-figure::before {
+      left: 20%;
+      transform: rotate(-8deg);
+    }
+
+    .monster-figure::after {
+      right: 20%;
+      transform: rotate(8deg);
+    }
+
+    .hero-tag {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 109, 138, 0.12);
+      border: 1px solid rgba(255, 109, 138, 0.24);
+      color: #ffb5c4;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+      min-height: calc(100vh - 60px);
+    }
+
+    .panel {
+      padding: 26px;
+    }
+
+    .video-shell {
+      position: relative;
+      min-height: 420px;
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(14, 30, 53, 0.8), rgba(5, 10, 18, 0.95)),
+        #07111f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .video-overlay,
+    .video-frame {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .video-frame::before {
+      content: "";
+      position: absolute;
+      left: 13%;
+      right: 13%;
+      top: 11%;
+      bottom: 11%;
+      border-radius: 24px;
+      border: 2px dashed rgba(120, 243, 219, 0.6);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+
+    .video-label {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(8, 14, 26, 0.76);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-pill strong {
+      color: var(--text);
+    }
+
+    .battle-shell {
+      padding: 22px;
+      min-height: calc(100vh - 60px);
+    }
+
+    .battle-top {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .battle-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-card {
+      min-width: 120px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stat-value {
+      margin-top: 6px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .battle-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+    }
+
+    .monster-panel,
+    .control-panel {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      min-height: 600px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .monster-panel {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(152, 185, 255, 0.18), transparent 28%),
+        linear-gradient(180deg, rgba(20, 38, 71, 0.78), rgba(7, 12, 24, 0.96));
+    }
+
+    .monster-name {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .monster-quote {
+      margin-top: 10px;
+      max-width: 520px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .hp-bar {
+      margin-top: 18px;
+      width: min(520px, 100%);
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hp-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff6d8a, #ffb46b);
+      transition: width 0.35s ease;
+    }
+
+    .monster-stage {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 68%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .boss {
+      position: relative;
+      width: min(340px, 76%);
+      aspect-ratio: 1;
+      border-radius: 35% 35% 44% 44%;
+      transition: transform 0.22s ease, filter 0.22s ease;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 25px 60px rgba(0,0,0,0.4));
+    }
+
+    .boss.hit {
+      transform: scale(0.96) rotate(-2deg);
+      filter: brightness(1.2) drop-shadow(0 14px 36px rgba(255,255,255,0.26));
+    }
+
+    .boss-neck {
+      background:
+        radial-gradient(circle at 32% 30%, rgba(255,255,255,0.85), transparent 8%),
+        radial-gradient(circle at 68% 30%, rgba(255,255,255,0.85), transparent 8%),
+        radial-gradient(circle at 50% 69%, rgba(13, 24, 40, 0.4), transparent 20%),
+        linear-gradient(180deg, #ff8b9d, #8b2547);
+    }
+
+    .boss-shoulder {
+      background:
+        radial-gradient(circle at 32% 30%, rgba(255,255,255,0.88), transparent 8%),
+        radial-gradient(circle at 68% 30%, rgba(255,255,255,0.88), transparent 8%),
+        linear-gradient(180deg, #ffc06d, #8d4f13);
+    }
+
+    .boss-eye {
+      background:
+        radial-gradient(circle at 32% 32%, rgba(255,255,255,0.88), transparent 8%),
+        radial-gradient(circle at 68% 32%, rgba(255,255,255,0.88), transparent 8%),
+        linear-gradient(180deg, #98b9ff, #344b8b);
+    }
+
+    .boss::before,
+    .boss::after {
+      content: "";
+      position: absolute;
+      width: 34%;
+      height: 16%;
+      top: 23%;
+      border-radius: 999px;
+      background: rgba(8, 14, 26, 0.78);
+    }
+
+    .boss::before {
+      left: 13%;
+      transform: rotate(-10deg);
+    }
+
+    .boss::after {
+      right: 13%;
+      transform: rotate(10deg);
+    }
+
+    .flash {
+      position: absolute;
+      inset: 15% 22%;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.65);
+      transition: all 0.24s ease;
+      background: radial-gradient(circle, rgba(255,255,255,0.85), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .flash.show {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    .prompt-box,
+    .feedback-box,
+    .small-video,
+    .legend-box {
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .prompt-box,
+    .feedback-box,
+    .legend-box {
+      padding: 18px;
+    }
+
+    .prompt-label,
+    .feedback-label,
+    .legend-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .prompt-title {
+      margin-top: 8px;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .prompt-desc {
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .feedback-main {
+      margin-top: 8px;
+      font-size: 28px;
+      font-weight: 800;
+      min-height: 38px;
+    }
+
+    .feedback-sub {
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.7;
+      min-height: 48px;
+    }
+
+    .grade-perfect {
+      color: var(--accent);
+    }
+
+    .grade-good {
+      color: var(--accent-2);
+    }
+
+    .grade-miss {
+      color: var(--danger);
+    }
+
+    .small-video {
+      margin-top: 16px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16 / 10;
+    }
+
+    .small-video .video-label {
+      font-size: 12px;
+    }
+
+    .legend-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .legend-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .legend-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .legend-item span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .legend-key {
+      min-width: 52px;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(120, 243, 219, 0.12);
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .result-card {
+      min-height: calc(100vh - 60px);
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .grade-ring {
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at center, rgba(120, 243, 219, 0.14), transparent 44%),
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.08);
+      min-height: 100%;
+    }
+
+    .grade-value {
+      width: 250px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 8px solid rgba(120, 243, 219, 0.22);
+      box-shadow: inset 0 0 80px rgba(120, 243, 219, 0.1), 0 0 80px rgba(120, 243, 219, 0.12);
+      font-size: 110px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .result-copy {
+      display: grid;
+      align-content: center;
+    }
+
+    .result-title {
+      margin-top: 14px;
+      font-size: clamp(34px, 5vw, 68px);
+      line-height: 0.96;
+    }
+
+    .result-desc {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .summary-item {
+      display: block;
+    }
+
+    .summary-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .hide {
+      display: none !important;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-card,
+      .panel-grid,
+      .battle-grid,
+      .result-card {
+        grid-template-columns: 1fr;
+      }
+
+      .monster-panel,
+      .control-panel,
+      .hero-card,
+      .panel,
+      .result-card,
+      .battle-shell {
+        min-height: auto;
+      }
+
+      .hero-monster {
+        min-height: 360px;
+      }
+
+      .monster-stage {
+        position: relative;
+        height: 320px;
+        margin-top: 22px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        width: min(100vw - 20px, 1200px);
+        padding-top: 10px;
+        padding-bottom: 18px;
+      }
+
+      .hero-card,
+      .panel,
+      .battle-shell,
+      .result-card {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .monster-panel,
+      .control-panel {
+        padding: 18px;
+        min-height: auto;
+      }
+
+      .title {
+        font-size: 44px;
+      }
+
+      .prompt-title,
+      .monster-name {
+        font-size: 28px;
+      }
+
+      .battle-stats {
+        width: 100%;
+      }
+
+      .stat-card {
+        flex: 1 1 calc(50% - 12px);
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="screen active" id="screen-start">
+      <div class="hero-card">
+        <div>
+          <div class="eyebrow">WORKSTATION EXORCIST DEMO</div>
+          <h1 class="title">工位<span>驱魔师</span></h1>
+          <p class="subtitle">
+            一款把办公放松动作游戏化的网页体感小游戏。抬头、转头、耸肩、静止呼吸都能化作技能，
+            让疲劳怪物在 60 秒内退散。
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-item"><strong>玩法直观：</strong><span>系统给动作提示，玩家跟着做，立即看到伤害和反馈。</span></div>
+            <div class="feature-item"><strong>演示友好：</strong><span>支持摄像头预览，也内置按键/按钮触发，现场不怕识别链路临时掉线。</span></div>
+            <div class="feature-item"><strong>内容完整：</strong><span>开始页、校准页、战斗页、结算页四段流程齐全，三只怪物轮番登场。</span></div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn-primary" id="startGameBtn">开始驱魔</button>
+            <button class="btn-secondary" id="introDemoBtn">查看玩法说明</button>
+          </div>
+
+          <div class="tips-list">
+            <div class="tip-item"><strong>动作技能：</strong><span>抬头=圣光斩，左右转头=旋风斩，耸肩=肩甲冲击，静止 2 秒=治愈结界。</span></div>
+            <div class="tip-item"><strong>摄像头说明：</strong><span>这个 demo 会尝试调起摄像头做预览；如果权限失败，仍可继续体验完整战斗。</span></div>
+          </div>
+        </div>
+
+        <div class="hero-monster">
+          <div class="hero-tag">疲劳怪物警报中</div>
+          <div class="monster-figure"></div>
+          <div class="desk"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-calibrate">
+      <div class="panel-grid">
+        <div class="panel">
+          <div class="eyebrow">CALIBRATION</div>
+          <h2 class="monster-name">进入识别区域</h2>
+          <p class="monster-quote">
+            请坐正，让头部和肩膀尽量都出现在框内。为了保证展示稳定，这里只做摄像头预览和动作流程校准。
+          </p>
+
+          <div class="video-shell" style="margin-top: 22px;">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <div class="video-frame"></div>
+            <div class="video-overlay">
+              <div class="video-label" id="cameraStatusLabel">正在尝试连接摄像头...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="eyebrow">READY CHECK</div>
+          <h2 class="monster-name">校准步骤</h2>
+          <div class="tips-list">
+            <div class="tip-item"><strong>第 1 步：</strong><span>允许浏览器摄像头权限，看到自己出现在预览框内。</span></div>
+            <div class="tip-item"><strong>第 2 步：</strong><span>轻轻抬头，模拟“圣光斩”准备动作。</span></div>
+            <div class="tip-item"><strong>第 3 步：</strong><span>确认站位后进入战斗页，后续动作可用按钮或键盘代替识别。</span></div>
+          </div>
+
+          <div class="button-row">
+            <div class="status-pill" id="cameraStatusPill"><strong>状态：</strong>等待权限</div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-primary" id="enterBattleBtn">校准完成，进入战斗</button>
+            <button class="btn-secondary" id="skipCameraBtn">跳过摄像头，直接演示</button>
+          </div>
+
+          <p class="footer-note">
+            键盘快捷键：`W` 抬头，`A / D` 转头，`S` 耸肩，`Space` 静止呼吸。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-battle">
+      <div class="battle-shell">
+        <div class="battle-top">
+          <div>
+            <div class="eyebrow">BATTLE MODE</div>
+            <h2 class="monster-name" style="margin-top: 10px;">办公疲劳怪物退散中</h2>
+          </div>
+
+          <div class="battle-stats">
+            <div class="stat-card">
+              <div class="stat-label">时间</div>
+              <div class="stat-value" id="timeValue">60</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">分数</div>
+              <div class="stat-value" id="scoreValue">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">连击</div>
+              <div class="stat-value" id="comboValue">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">第几只怪</div>
+              <div class="stat-value" id="monsterIndexValue">1/3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="battle-grid">
+          <div class="monster-panel">
+            <div class="eyebrow" id="monsterWeaknessTag">弱点：抬头</div>
+            <h3 class="monster-name" id="monsterName">颈椎怪</h3>
+            <p class="monster-quote" id="monsterQuote">“你的脖子已经硬得像周报了。”</p>
+            <div class="hp-bar">
+              <div class="hp-fill" id="hpFill"></div>
+            </div>
+
+            <div class="monster-stage">
+              <div class="boss boss-neck" id="bossAvatar"></div>
+              <div class="flash" id="hitFlash"></div>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="prompt-box">
+              <div class="prompt-label">当前动作提示</div>
+              <div class="prompt-title" id="promptTitle">抬头 · 圣光斩</div>
+              <div class="prompt-desc" id="promptDesc">抬起下巴，放松前倾的颈部，命中弱点会造成更高伤害。</div>
+            </div>
+
+            <div class="feedback-box" style="margin-top: 16px;">
+              <div class="feedback-label">动作判定</div>
+              <div class="feedback-main" id="feedbackMain">等待你的动作</div>
+              <div class="feedback-sub" id="feedbackSub">做出提示动作后，这里会显示“成功 / 完美 / 未达标”的即时反馈。</div>
+            </div>
+
+            <div class="action-row">
+              <button class="btn-action" data-action="lookUp">W 抬头<span class="hint">圣光斩</span></button>
+              <button class="btn-action" data-action="turn">A / D 转头<span class="hint">旋风斩</span></button>
+              <button class="btn-action" data-action="shoulder">S 耸肩<span class="hint">肩甲冲击</span></button>
+              <button class="btn-action" data-action="breathe">Space 静止<span class="hint">治愈结界</span></button>
+            </div>
+
+            <div class="small-video">
+              <video id="battleVideo" autoplay playsinline muted></video>
+              <div class="video-frame"></div>
+              <div class="video-label" id="battleVideoLabel">摄像头预览 / 无权限时也可继续演示</div>
+            </div>
+
+            <div class="legend-box" style="margin-top: 16px;">
+              <div class="legend-label">演示说明</div>
+              <div class="legend-grid">
+                <div class="legend-item">
+                  <div><strong>提示式动作机制</strong><span>系统随机给出动作目标，玩家跟做后结算伤害与评分。</span></div>
+                  <div class="legend-key">MVP</div>
+                </div>
+                <div class="legend-item">
+                  <div><strong>弱点克制</strong><span>做对怪物弱点动作，更容易触发完美判定和暴击伤害。</span></div>
+                  <div class="legend-key">BUFF</div>
+                </div>
+                <div class="legend-item">
+                  <div><strong>容错演示</strong><span>即使没接入 MediaPipe，按钮与快捷键也能完整走通展示闭环。</span></div>
+                  <div class="legend-key">SAFE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-result">
+      <div class="result-card">
+        <div class="grade-ring">
+          <div class="grade-value" id="finalGrade">A</div>
+        </div>
+
+        <div class="result-copy">
+          <div class="eyebrow">RESULT</div>
+          <h2 class="result-title" id="resultTitle">驱魔成功</h2>
+          <p class="result-desc" id="resultDesc">
+            你已经把这一轮办公疲劳清理干净了。颈部和肩膀都被你从加班黑雾里救了出来。
+          </p>
+
+          <div class="summary-grid">
+            <div class="summary-item"><span>总分</span><strong id="resultScore">0</strong></div>
+            <div class="summary-item"><span>最大连击</span><strong id="resultCombo">0</strong></div>
+            <div class="summary-item"><span>命中次数</span><strong id="resultHits">0</strong></div>
+            <div class="summary-item"><span>完美次数</span><strong id="resultPerfects">0</strong></div>
+          </div>
+
+          <div class="summary-list">
+            <div class="summary-item"><strong>鼓励文案：</strong><span id="resultCheer">做得漂亮，工位结界已恢复稳定。</span></div>
+            <div class="summary-item"><strong>项目亮点：</strong><span>摄像头预览、动作提示、战斗反馈、评分结算一整套闭环已经具备演示形态。</span></div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn-primary" id="restartBtn">再来一局</button>
+            <button class="btn-secondary" id="backHomeBtn">返回首页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const monsters = [
+      {
+        id: "neck",
+        name: "颈椎怪",
+        weakAction: "lookUp",
+        weakText: "抬头",
+        className: "boss-neck",
+        hp: 100,
+        quote: "“你的脖子已经硬得像周报了。”"
+      },
+      {
+        id: "shoulder",
+        name: "肩僵怪",
+        weakAction: "shoulder",
+        weakText: "耸肩",
+        className: "boss-shoulder",
+        hp: 110,
+        quote: "“今天的压力，我已经替你压在肩上了。”"
+      },
+      {
+        id: "eye",
+        name: "眼疲劳怪",
+        weakAction: "breathe",
+        weakText: "静止呼吸",
+        className: "boss-eye",
+        hp: 120,
+        quote: "“困意扩散中，你的专注力要下线了。”"
+      }
+    ];
+
+    const actions = {
+      lookUp: {
+        id: "lookUp",
+        name: "抬头",
+        skill: "圣光斩",
+        description: "抬起下巴，放松前倾的颈部，命中弱点会造成更高伤害。"
+      },
+      turn: {
+        id: "turn",
+        name: "转头",
+        skill: "旋风斩",
+        description: "左右转动头部，缓解颈部僵硬，适合打断疲劳怪的蓄力。"
+      },
+      shoulder: {
+        id: "shoulder",
+        name: "耸肩",
+        skill: "肩甲冲击",
+        description: "肩膀向上抬起，释放堆积的紧张感，对肩僵怪有额外压制。"
+      },
+      breathe: {
+        id: "breathe",
+        name: "静止",
+        skill: "治愈结界",
+        description: "保持稳定 2 秒，模拟深呼吸，清空杂念并恢复战斗节奏。"
+      }
+    };
+
+    const promptSequence = ["lookUp", "turn", "shoulder", "breathe"];
+
+    const state = {
+      screen: "start",
+      stream: null,
+      timeLeft: 60,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      hits: 0,
+      perfects: 0,
+      currentMonsterIndex: 0,
+      currentMonsterHp: monsters[0].hp,
+      currentPrompt: "lookUp",
+      timer: null,
+      lockInput: false
+    };
+
+    const screens = {
+      start: document.getElementById("screen-start"),
+      calibrate: document.getElementById("screen-calibrate"),
+      battle: document.getElementById("screen-battle"),
+      result: document.getElementById("screen-result")
+    };
+
+    const cameraVideo = document.getElementById("cameraVideo");
+    const battleVideo = document.getElementById("battleVideo");
+    const cameraStatusLabel = document.getElementById("cameraStatusLabel");
+    const battleVideoLabel = document.getElementById("battleVideoLabel");
+    const cameraStatusPill = document.getElementById("cameraStatusPill");
+
+    const timeValue = document.getElementById("timeValue");
+    const scoreValue = document.getElementById("scoreValue");
+    const comboValue = document.getElementById("comboValue");
+    const monsterIndexValue = document.getElementById("monsterIndexValue");
+
+    const monsterWeaknessTag = document.getElementById("monsterWeaknessTag");
+    const monsterName = document.getElementById("monsterName");
+    const monsterQuote = document.getElementById("monsterQuote");
+    const hpFill = document.getElementById("hpFill");
+    const bossAvatar = document.getElementById("bossAvatar");
+    const hitFlash = document.getElementById("hitFlash");
+
+    const promptTitle = document.getElementById("promptTitle");
+    const promptDesc = document.getElementById("promptDesc");
+    const feedbackMain = document.getElementById("feedbackMain");
+    const feedbackSub = document.getElementById("feedbackSub");
+
+    const finalGrade = document.getElementById("finalGrade");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultDesc = document.getElementById("resultDesc");
+    const resultScore = document.getElementById("resultScore");
+    const resultCombo = document.getElementById("resultCombo");
+    const resultHits = document.getElementById("resultHits");
+    const resultPerfects = document.getElementById("resultPerfects");
+    const resultCheer = document.getElementById("resultCheer");
+
+    function showScreen(name) {
+      Object.entries(screens).forEach(([key, el]) => {
+        el.classList.toggle("active", key === name);
+      });
+      state.screen = name;
+    }
+
+    async function initCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        updateCameraStatus("当前浏览器不支持摄像头预览，可直接进入演示模式。", false);
+        return;
+      }
+
+      try {
+        if (!state.stream) {
+          state.stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: "user",
+              width: { ideal: 1280 },
+              height: { ideal: 720 }
+            },
+            audio: false
+          });
+        }
+
+        cameraVideo.srcObject = state.stream;
+        battleVideo.srcObject = state.stream;
+        updateCameraStatus("摄像头已连接，可以开始校准。", true);
+      } catch (error) {
+        updateCameraStatus("摄像头权限未开启，已切换为可继续演示的安全模式。", false);
+      }
+    }
+
+    function updateCameraStatus(message, ok) {
+      cameraStatusLabel.textContent = message;
+      battleVideoLabel.textContent = message;
+      cameraStatusPill.innerHTML = `<strong>状态：</strong>${ok ? "识别区域就绪" : "演示模式可用"}`;
+    }
+
+    function resetState() {
+      state.timeLeft = 60;
+      state.score = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.hits = 0;
+      state.perfects = 0;
+      state.currentMonsterIndex = 0;
+      state.currentMonsterHp = monsters[0].hp;
+      state.currentPrompt = "lookUp";
+      state.lockInput = false;
+      clearInterval(state.timer);
+      state.timer = null;
+      feedbackMain.textContent = "等待你的动作";
+      feedbackMain.className = "feedback-main";
+      feedbackSub.textContent = "做出提示动作后，这里会显示“成功 / 完美 / 未达标”的即时反馈。";
+      renderBattle();
+    }
+
+    function renderBattle() {
+      const monster = monsters[state.currentMonsterIndex];
+      const action = actions[state.currentPrompt];
+
+      timeValue.textContent = state.timeLeft;
+      scoreValue.textContent = state.score;
+      comboValue.textContent = state.combo;
+      monsterIndexValue.textContent = `${state.currentMonsterIndex + 1}/${monsters.length}`;
+
+      monsterWeaknessTag.textContent = `弱点：${monster.weakText}`;
+      monsterName.textContent = monster.name;
+      monsterQuote.textContent = monster.quote;
+      bossAvatar.className = `boss ${monster.className}`;
+      hpFill.style.width = `${Math.max(0, (state.currentMonsterHp / monster.hp) * 100)}%`;
+
+      promptTitle.textContent = `${action.name} · ${action.skill}`;
+      promptDesc.textContent = action.description;
+    }
+
+    function startBattle() {
+      resetState();
+      showScreen("battle");
+      state.timer = setInterval(() => {
+        state.timeLeft -= 1;
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          renderBattle();
+          finishGame(false);
+          return;
+        }
+        renderBattle();
+      }, 1000);
+    }
+
+    function nextPrompt() {
+      const currentIndex = promptSequence.indexOf(state.currentPrompt);
+      const nextIndex = (currentIndex + 1 + Math.floor(Math.random() * 2)) % promptSequence.length;
+      state.currentPrompt = promptSequence[nextIndex];
+    }
+
+    function triggerHitEffect() {
+      bossAvatar.classList.add("hit");
+      hitFlash.classList.add("show");
+      setTimeout(() => bossAvatar.classList.remove("hit"), 220);
+      setTimeout(() => hitFlash.classList.remove("show"), 240);
+    }
+
+    function resolveAction(actionId) {
+      if (state.screen !== "battle" || state.lockInput) return;
+
+      state.lockInput = true;
+      const monster = monsters[state.currentMonsterIndex];
+      const prompt = state.currentPrompt;
+      const matchesPrompt = actionId === prompt;
+      const hitsWeakness = actionId === monster.weakAction;
+
+      let grade = "miss";
+      let damage = 0;
+      let scoreGain = 0;
+
+      if (matchesPrompt && hitsWeakness) {
+        grade = Math.random() > 0.28 ? "perfect" : "good";
+      } else if (matchesPrompt) {
+        grade = Math.random() > 0.52 ? "good" : "perfect";
+      } else if (hitsWeakness) {
+        grade = "good";
+      }
+
+      if (grade === "perfect") {
+        damage = hitsWeakness ? 42 : 30;
+        scoreGain = hitsWeakness ? 180 : 130;
+        state.perfects += 1;
+        state.combo += 1;
+      } else if (grade === "good") {
+        damage = hitsWeakness ? 28 : 18;
+        scoreGain = hitsWeakness ? 110 : 80;
+        state.combo += 1;
+      } else {
+        state.combo = 0;
+      }
+
+      if (grade !== "miss") {
+        state.hits += 1;
+        state.score += scoreGain;
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        state.currentMonsterHp -= damage;
+        triggerHitEffect();
+      }
+
+      renderFeedback(grade, actionId, damage, scoreGain);
+
+      if (state.currentMonsterHp <= 0) {
+        advanceMonster();
+      } else {
+        nextPrompt();
+        renderBattle();
+      }
+
+      setTimeout(() => {
+        state.lockInput = false;
+      }, 260);
+    }
+
+    function renderFeedback(grade, actionId, damage, scoreGain) {
+      const action = actions[actionId];
+
+      if (grade === "perfect") {
+        feedbackMain.textContent = "完美驱散";
+        feedbackMain.className = "feedback-main grade-perfect";
+        feedbackSub.textContent = `${action.skill} 命中弱点，造成 ${damage} 点伤害，获得 ${scoreGain} 分。`;
+      } else if (grade === "good") {
+        feedbackMain.textContent = "成功命中";
+        feedbackMain.className = "feedback-main grade-good";
+        feedbackSub.textContent = `${action.skill} 生效，造成 ${damage} 点伤害，连击继续累积。`;
+      } else {
+        feedbackMain.textContent = "动作未达标";
+        feedbackMain.className = "feedback-main grade-miss";
+        feedbackSub.textContent = `这次动作和当前提示不匹配，怪物趁机稳住了阵脚。`;
+      }
+    }
+
+    function advanceMonster() {
+      state.currentMonsterIndex += 1;
+      if (state.currentMonsterIndex >= monsters.length) {
+        finishGame(true);
+        return;
+      }
+
+      state.currentMonsterHp = monsters[state.currentMonsterIndex].hp;
+      state.currentPrompt = monsters[state.currentMonsterIndex].weakAction;
+      renderBattle();
+      feedbackMain.textContent = `${monsters[state.currentMonsterIndex].name} 登场`;
+      feedbackMain.className = "feedback-main grade-good";
+      feedbackSub.textContent = "新的疲劳怪物出现了，优先命中它的弱点动作。";
+    }
+
+    function getGradeLetter(score) {
+      if (score >= 700) return "S";
+      if (score >= 500) return "A";
+      if (score >= 320) return "B";
+      return "C";
+    }
+
+    function getCheerText(grade) {
+      if (grade === "S") return "你已经是本工区的首席驱魔师，姿态与节奏都近乎完美。";
+      if (grade === "A") return "表现很稳，疲劳怪物已经明显不敢靠近你的工位。";
+      if (grade === "B") return "这一局已经顺利通关，再多一点动作稳定度就能冲更高评级。";
+      return "闭环已经打通，下一轮只要动作再果断一点就能更漂亮。";
+    }
+
+    function finishGame(win) {
+      clearInterval(state.timer);
+      state.timer = null;
+
+      const grade = getGradeLetter(state.score);
+      finalGrade.textContent = grade;
+      resultTitle.textContent = win ? "驱魔成功" : "超时退场";
+      resultDesc.textContent = win
+        ? "你已经把这一轮办公疲劳清理干净了。颈部、肩膀和眼部都从加班黑雾里解放出来。"
+        : "时间到了，但整个演示闭环已经走通。继续优化动作判定和节奏，就能更稳地通关。";
+      resultScore.textContent = state.score;
+      resultCombo.textContent = state.maxCombo;
+      resultHits.textContent = state.hits;
+      resultPerfects.textContent = state.perfects;
+      resultCheer.textContent = getCheerText(grade);
+
+      showScreen("result");
+    }
+
+    function attachEvents() {
+      document.getElementById("startGameBtn").addEventListener("click", async () => {
+        showScreen("calibrate");
+        await initCamera();
+      });
+
+      document.getElementById("introDemoBtn").addEventListener("click", async () => {
+        showScreen("calibrate");
+        await initCamera();
+      });
+
+      document.getElementById("enterBattleBtn").addEventListener("click", startBattle);
+      document.getElementById("skipCameraBtn").addEventListener("click", startBattle);
+      document.getElementById("restartBtn").addEventListener("click", startBattle);
+      document.getElementById("backHomeBtn").addEventListener("click", () => {
+        clearInterval(state.timer);
+        showScreen("start");
+      });
+
+      document.querySelectorAll("[data-action]").forEach((button) => {
+        button.addEventListener("click", () => resolveAction(button.dataset.action));
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (state.screen !== "battle") return;
+
+        const key = event.key.toLowerCase();
+        if (key === "w") resolveAction("lookUp");
+        if (key === "a" || key === "d") resolveAction("turn");
+        if (key === "s") resolveAction("shoulder");
+        if (event.code === "Space") {
+          event.preventDefault();
+          resolveAction("breathe");
+        }
+      });
+    }
+
+    attachEvents();
+    renderBattle();
+  </script>
+</body>
+</html>

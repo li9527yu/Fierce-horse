@@ -1,0 +1,222 @@
+[
+  {
+    "id": "horse-001",
+    "name": "岩蹄",
+    "color": "棕色",
+    "rarity": "C",
+    "breed": "蒙古马",
+    "temperament": "顽固",
+    "accent_detail": "普通皮毛高光和基础像素层次",
+    "feature_summary": "短而结实的四肢，稳定耐力感，适合新手收藏页展示",
+    "features": ["短鬃毛", "敦实站姿", "耐力感"]
+  },
+  {
+    "id": "horse-002",
+    "name": "夜煤",
+    "color": "黑色",
+    "rarity": "C",
+    "breed": "夸特马",
+    "temperament": "沉稳中带野",
+    "accent_detail": "更整齐的鬃毛层次和轻微高光",
+    "feature_summary": "低调冷静但有爆发潜力，轮廓扎实，适合基础黑马卡面",
+    "features": ["黑亮皮毛", "厚实肩背", "蓄力姿态"]
+  },
+  {
+    "id": "horse-003",
+    "name": "霜铃",
+    "color": "白色",
+    "rarity": "C",
+    "breed": "设特兰矮马",
+    "temperament": "灵巧",
+    "accent_detail": "干净的轮廓边缘和柔和毛色过渡",
+    "feature_summary": "体型更紧凑，动作灵巧轻快，适合可爱型收藏分支",
+    "features": ["小体型", "轻快姿态", "柔和白毛"]
+  },
+  {
+    "id": "horse-004",
+    "name": "雾砾",
+    "color": "灰色",
+    "rarity": "C",
+    "breed": "康尼马拉马",
+    "temperament": "顽固",
+    "accent_detail": "简洁像素纹理和稳重阴影层次",
+    "feature_summary": "灰毛自然朴素，性格倔强，适合草原系基础收藏位",
+    "features": ["灰色皮毛", "厚颈部", "稳定站位"]
+  },
+  {
+    "id": "horse-005",
+    "name": "枣火",
+    "color": "枣红色",
+    "rarity": "C",
+    "breed": "汉诺威马",
+    "temperament": "爆发型",
+    "accent_detail": "更清晰的腿部斑纹和适度高光",
+    "feature_summary": "枣红皮毛有温暖力量感，随时准备前冲",
+    "features": ["枣红皮毛", "前倾重心", "冲刺感"]
+  },
+  {
+    "id": "horse-006",
+    "name": "斑糖",
+    "color": "花斑色",
+    "rarity": "C",
+    "breed": "阿帕卢萨马",
+    "temperament": "灵巧",
+    "accent_detail": "更有辨识度的斑点纹理和清爽边缘",
+    "feature_summary": "花斑花纹辨识度高，轻巧灵动，适合图鉴前排展示",
+    "features": ["花斑纹理", "轻巧步态", "高辨识度"]
+  },
+  {
+    "id": "horse-007",
+    "name": "玄烬",
+    "color": "黑色",
+    "rarity": "B",
+    "breed": "弗里斯兰马",
+    "temperament": "爆发型",
+    "accent_detail": "更亮的眼神高光和更强轮廓识别度",
+    "feature_summary": "黑色长鬃毛更具压迫感，适合中阶稀有收藏槽位",
+    "features": ["长鬃毛", "锐利眼神", "强轮廓"]
+  },
+  {
+    "id": "horse-008",
+    "name": "晨盐",
+    "color": "白色",
+    "rarity": "B",
+    "breed": "利皮扎马",
+    "temperament": "沉稳中带野",
+    "accent_detail": "更精致的像素边缘与肩颈光影层次",
+    "feature_summary": "白色高洁感与隐藏野性并存，适合稀有白马档位",
+    "features": ["高洁轮廓", "肩颈光影", "安静压迫感"]
+  },
+  {
+    "id": "horse-009",
+    "name": "铁砂",
+    "color": "灰色",
+    "rarity": "B",
+    "breed": "冰岛马",
+    "temperament": "顽固",
+    "accent_detail": "更丰富的皮毛灰阶和更整洁的鬃毛层次",
+    "feature_summary": "灰色毛流更细腻，体态稳定，适合耐久型收藏线",
+    "features": ["灰阶皮毛", "厚鬃毛", "坚韧气质"]
+  },
+  {
+    "id": "horse-010",
+    "name": "赤陌",
+    "color": "枣红色",
+    "rarity": "B",
+    "breed": "安达卢西亚马",
+    "temperament": "灵巧",
+    "accent_detail": "更细致的腿部纹理和更有层次的高光",
+    "feature_summary": "枣红色更显优雅灵动，适合速度型卡面",
+    "features": ["优雅体态", "高抬前肢", "灵动线条"]
+  },
+  {
+    "id": "horse-011",
+    "name": "铜脊",
+    "color": "棕色",
+    "rarity": "B",
+    "breed": "克莱兹代尔马",
+    "temperament": "沉稳中带野",
+    "accent_detail": "更醒目的背部光影和更强收藏感轮廓",
+    "feature_summary": "重型马体格厚重但仍有野性，适合力量感展示",
+    "features": ["厚重体格", "背部光影", "力量感"]
+  },
+  {
+    "id": "horse-012",
+    "name": "碎星",
+    "color": "花斑色",
+    "rarity": "B",
+    "breed": "马瓦里马",
+    "temperament": "爆发型",
+    "accent_detail": "更亮眼的斑纹细节和更有冲击力的眼神高光",
+    "feature_summary": "花斑与独特耳型形成强记忆点，适合进阶收藏",
+    "features": ["内弯耳型", "斑纹冲击", "爆发前倾"]
+  },
+  {
+    "id": "horse-013",
+    "name": "灼岚",
+    "color": "枣红色",
+    "rarity": "A",
+    "breed": "阿拉伯马",
+    "temperament": "爆发型",
+    "accent_detail": "更亮的眼神高光和更有辨识度的鬃毛层次",
+    "feature_summary": "阿拉伯马头颈线条细长，贵气与速度感兼备",
+    "features": ["细长头颈", "锐利眼神", "速度感"]
+  },
+  {
+    "id": "horse-014",
+    "name": "暮帆",
+    "color": "黑色",
+    "rarity": "A",
+    "breed": "汗血马",
+    "temperament": "灵巧",
+    "accent_detail": "更精致的像素边缘处理和更清晰的肌肉线条",
+    "feature_summary": "黑色皮毛带轻微金属反光感，适合高级收藏位",
+    "features": ["修长四肢", "金属感反光", "轻盈敏捷"]
+  },
+  {
+    "id": "horse-015",
+    "name": "云冠",
+    "color": "白色",
+    "rarity": "A",
+    "breed": "安达卢西亚马",
+    "temperament": "沉稳中带野",
+    "accent_detail": "更亮的高光边缘和更强的轮廓收藏感",
+    "feature_summary": "白色长鬃毛更具贵族感，适合作为高阶白马代表",
+    "features": ["长鬃毛", "贵族气质", "稳中带野"]
+  },
+  {
+    "id": "horse-016",
+    "name": "苔锋",
+    "color": "灰色",
+    "rarity": "A",
+    "breed": "特克马",
+    "temperament": "顽固",
+    "accent_detail": "更细腻的灰色层次和更清楚的肌肉边缘",
+    "feature_summary": "灰色冷峻，肌肉线条清楚，适合高级硬朗型收藏",
+    "features": ["冷峻灰调", "清晰肌肉", "坚硬气场"]
+  },
+  {
+    "id": "horse-017",
+    "name": "砂岚",
+    "color": "棕色",
+    "rarity": "A",
+    "breed": "夏尔马",
+    "temperament": "沉稳中带野",
+    "accent_detail": "更有收藏价值的稀有气质但不夸张",
+    "feature_summary": "体型巨大但气质克制，适合作为力量系高阶卡",
+    "features": ["巨大体型", "克制野性", "稳定压迫感"]
+  },
+  {
+    "id": "horse-018",
+    "name": "霓斑",
+    "color": "花斑色",
+    "rarity": "A",
+    "breed": "阿帕卢萨马",
+    "temperament": "灵巧",
+    "accent_detail": "更鲜明的斑纹组织和更细致的边缘像素处理",
+    "feature_summary": "高级花斑在细节上更丰富，适合视觉焦点型卡面",
+    "features": ["复杂斑纹", "视觉焦点", "灵活体态"]
+  },
+  {
+    "id": "horse-019",
+    "name": "夜王",
+    "color": "黑色",
+    "rarity": "S",
+    "breed": "弗里斯兰马",
+    "temperament": "爆发型",
+    "accent_detail": "更亮的眼神高光、更有辨识度的鬃毛层次和更强的轮廓收藏感",
+    "feature_summary": "极稀有黑色烈马，长鬃飞扬，压迫感与收藏感最强",
+    "features": ["极长鬃毛", "王者压迫感", "顶级收藏感"]
+  },
+  {
+    "id": "horse-020",
+    "name": "天霁",
+    "color": "白色",
+    "rarity": "S",
+    "breed": "阿拉伯马",
+    "temperament": "沉稳中带野",
+    "accent_detail": "更亮的高光、更加精致的边缘处理和更强的稀有氛围",
+    "feature_summary": "极稀有白马，姿态高贵克制，适合作为图鉴封面主角",
+    "features": ["高贵白毛", "封面气质", "顶级稀有氛围"]
+  }
+]

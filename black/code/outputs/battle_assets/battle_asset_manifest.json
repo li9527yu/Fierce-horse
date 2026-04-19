@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-04-18T14:49:26",
+  "background_count": 0,
+  "first_person_horse_count": 1,
+  "backgrounds": [],
+  "first_person_horses": [
+    {
+      "id": "fp-001",
+      "name": "夜王-中性",
+      "category": "first_person_horses",
+      "prompt": "星露谷风格像素画，第一人称骑马驯服战斗场景，用于网页游戏正式战斗界面。驯马师已经骑在一匹 黑色弗里斯兰马烈马背上，级别为 S级极稀有，气质为 爆发型，玩家以骑手的第一人称视角游玩。画面中屏幕下方和中下区域可以看到马背前缘、鬃毛、马耳、颈部和缰绳，表现当前骑乘状态为 中性骑乘，马耳前立，头部稳住前方。前方还能看到 开阔草原驯马场 的部分环境，形成正在驯服和向前推进的临场感。不要出现第三人称完整骑手身体，不要做完整站立马匹立绘，不要复杂拥挤背景，不要多匹马。整体强调第一人称骑乘代入感、战斗中的张力、清晰可叠加 UI 的构图、温暖自然但正式的像素美术质感。",
+      "image_path": "C:\\Users\\李兆煜\\Desktop\\black\\code\\outputs\\battle_assets\\first_person_horses\\fp-001.jpg",
+      "image_model": "doubao-seedream-5-0-260128",
+      "image_size": "2K",
+      "revised_prompt": "",
+      "horse_color": "黑色",
+      "horse_breed": "弗里斯兰马",
+      "rarity_grade": "S级极稀有",
+      "temperament": "爆发型",
+      "view_pose": "中性骑乘，马耳前立，头部稳住前方",
+      "scene_hint": "开阔草原驯马场"
+    }
+  ]
+}

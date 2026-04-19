@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>烈马驯服 · 第一人称收集版</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <section class="screen active" id="startScreen">
+      <div class="screen-shell home-shell">
+        <div class="panel hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">第一人称体感像素驯马</p>
+            <h1 class="title">烈马驯服</h1>
+            <p class="subtitle hero-subtitle">
+              随机遇见一匹有脾气的烈马，骑上去、稳住它、撑满 45 秒。
+              你做出的每个控缰与安抚动作，都会决定这匹马是否进入你的马厩。
+            </p>
+
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <span>已收集烈马</span>
+                <strong id="collectionCount">0</strong>
+              </div>
+              <div class="hero-metric">
+                <span>图鉴进度</span>
+                <strong id="collectionProgressText">0 / 120</strong>
+              </div>
+              <div class="hero-metric">
+                <span>挑战时长</span>
+                <strong>45 秒</strong>
+              </div>
+            </div>
+
+            <div class="badge-row">
+              <span class="badge">AI Agent 行为驱动</span>
+              <span class="badge">第一人称骑乘镜头</span>
+              <span class="badge">摄像头体感识别</span>
+              <span class="badge">颜色 / 级别 / 性格收集</span>
+            </div>
+
+            <div class="btn-row hero-actions">
+              <button class="btn" id="enterCalibrationBtn">开始驯服</button>
+              <button class="btn secondary" id="enterDemoBtn">无识别试玩</button>
+              <button class="btn ghost" id="openStableBtn">打开我的马厩</button>
+            </div>
+            <p class="hint" id="homeCameraHint">推荐使用 Chrome 并通过本地服务打开。识别不稳时可用键盘 0 / 1 / 2 / 3 兜底。</p>
+          </div>
+
+          <div class="hero-showcase">
+            <div class="hero-scene">
+              <div class="hero-sun"></div>
+              <div class="hero-mountain mountain-a"></div>
+              <div class="hero-mountain mountain-b"></div>
+              <div class="hero-dust"></div>
+              <div class="hero-ears">
+                <span></span>
+                <span></span>
+              </div>
+              <div class="hero-reins">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="card featured-card">
+              <div class="section-label">传闻中的下一匹烈马</div>
+              <h3 id="featuredHorseName">等待点名</h3>
+              <p class="featured-meta" id="featuredHorseMeta">级别 / 颜色 / 性格</p>
+              <div class="trait-row" id="featuredHorseTags"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="panel info-panel">
+            <div class="section-label">玩法循环</div>
+            <div class="info-list">
+              <div class="info-item">1. 获取摄像头权限并完成动作校准</div>
+              <div class="info-item">2. 随机遇见一匹拥有颜色、级别和性格的烈马</div>
+              <div class="info-item">3. 坐着玩：用双手稳绳、左手拉绳、右手拉绳、双手拉绳进行应对</div>
+              <div class="info-item">4. 稳定值归零会坠马，撑过 45 秒即可收集成功</div>
+            </div>
+          </div>
+
+          <div class="panel stable-preview-panel">
+            <div class="section-head">
+              <div>
+                <div class="section-label">我的马厩</div>
+                <h3>最近收集</h3>
+              </div>
+              <button class="text-btn" id="openStableInlineBtn">查看全部</button>
+            </div>
+            <div class="stable-preview-grid" id="stablePreview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="calibrationScreen">
+      <div class="screen-shell calibration-shell">
+        <div class="camera-stage panel">
+          <div class="camera-box large">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="camCanvas"></canvas>
+            <div class="camera-placeholder" id="cameraPlaceholder">等待初始化摄像头与姿势模型…</div>
+            <div class="camera-footer" id="cameraFooter">请坐在桌前，确保肩膀、手肘、手腕和上半身都进入画面。</div>
+          </div>
+        </div>
+
+        <div class="panel calibration-panel">
+          <div class="section-label">动作校准</div>
+          <h2 class="title small">准备上马前，先让系统认识你的动作</h2>
+          <p class="subtitle slim">
+            这是一个坐着玩的版本。先采集双手平放桌面的稳绳动作，再测试左手拉绳、右手拉绳和双手拉绳。
+            校准完成后会为你随机生成本局待驯服的烈马。
+          </p>
+
+          <div class="mode-note" id="calibrationModeText">当前为体感识别模式。</div>
+          <div class="status-list" id="calibrationList"></div>
+
+          <div class="card instruction-card">
+            <div class="section-label">当前步骤</div>
+            <div class="step-pill" id="calibrationStepPill">STEP 1</div>
+            <div class="instruction-text" id="calibrationInstruction">点击“初始化识别”，坐好后开始。</div>
+          </div>
+
+          <div class="card mono">
+            <div class="section-label">识别状态</div>
+            <pre id="poseDebugText">等待初始化…</pre>
+          </div>
+
+          <div class="btn-row wrap">
+            <button class="btn" id="initVisionBtn">1. 初始化识别</button>
+            <button class="btn" id="nextCalibrationBtn" disabled>2. 记录当前动作</button>
+            <button class="btn secondary" id="skipCalibrationBtn">直接上马</button>
+            <button class="btn ghost" id="backToHomeBtn">返回首页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="encounterScreen">
+      <div class="center-wrap">
+        <div class="panel encounter-panel">
+          <div class="section-label">随机遇马</div>
+          <h2 class="title small">前方发现一匹待驯服的烈马</h2>
+          <p class="subtitle">每一局只会遇到一匹。撑住它的全部爆发节奏，这匹马才会真正归你所有。</p>
+
+          <div class="encounter-grid">
+            <div id="encounterHorseCard"></div>
+
+            <div class="encounter-info">
+              <div class="encounter-block">
+                <div class="section-label">本局目标</div>
+                <div class="encounter-kv">
+                  <span>马匹</span>
+                  <strong id="encounterHorseName">等待生成</strong>
+                </div>
+                <div class="encounter-kv">
+                  <span>信息</span>
+                  <strong id="encounterHorseMeta">颜色 / 级别 / 性格</strong>
+                </div>
+                <div class="encounter-kv">
+                  <span>危险评估</span>
+                  <strong id="encounterThreatText">标准强度</strong>
+                </div>
+              </div>
+
+              <div class="encounter-block">
+                <div class="section-label">Agent 行为摘要</div>
+                <p class="encounter-desc" id="encounterHorseDesc">等待生成烈马描述。</p>
+                <div class="trait-row large" id="encounterTraits"></div>
+              </div>
+
+              <div class="encounter-block emphasis" id="encounterChallengeText">
+                驯服成功后，这匹马将加入你的马厩。
+              </div>
+
+              <div class="btn-row">
+                <button class="btn" id="encounterStartBtn">开始驯服</button>
+                <button class="btn secondary" id="encounterBackBtn">返回校准</button>
+                <button class="btn ghost" id="encounterStableBtn">查看马厩</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="battleScreen">
+      <div class="battle-screen-shell assist-hidden" id="battleShell">
+        <div class="battle-hud">
+          <div class="hud-box wide">
+            <div class="hud-label">稳定值</div>
+            <div class="bar"><div class="bar-fill" id="stabilityBar"></div></div>
+            <div class="tiny-text" id="stabilityText">100 / 100</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">剩余时间</div>
+            <div class="hud-value" id="timeText">45.0s</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">驯服进度</div>
+            <div class="hud-value" id="captureCountText">0 / 5</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">危险阶段</div>
+            <div class="hud-info" id="stageText">前段试探</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">烈马动作</div>
+            <div class="hud-info" id="horseStateText">正在观察你</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">应对动作</div>
+            <div class="hud-info" id="expectedActionText">双手稳绳</div>
+          </div>
+        </div>
+
+        <div class="battle-horse-chip panel" id="battleHorseChip">
+          <div class="grade-badge" id="horseBadgeGrade">C</div>
+          <div>
+            <div class="chip-name" id="horseBadgeName">等待烈马</div>
+            <div class="chip-meta" id="horseBadgeMeta">颜色 / 性格</div>
+            <div class="chip-agent" id="horseAgentText">Agent 正在观察你的重心。</div>
+            <div class="llm-meta chip-llm-meta" id="battleDecisionMeta">当前出招来源：规则生成</div>
+            <div class="chip-traits" id="horseBadgeTraits"></div>
+          </div>
+        </div>
+
+        <div class="danger-banner" id="dangerBanner">烈马正在观察你…</div>
+        <div class="feedback-banner hidden" id="feedbackBanner">GOOD</div>
+
+        <div class="ride-scene" id="rideScene">
+          <div class="danger-vignette" id="dangerVignette"></div>
+          <div class="speed-lines" id="speedLines"></div>
+          <div class="ride-world" id="rideWorld">
+            <div class="world-sky"></div>
+            <div class="world-sun"></div>
+            <div class="world-mountain mountain-back"></div>
+            <div class="world-mountain mountain-front"></div>
+            <div class="world-fence"></div>
+            <div class="world-ground"></div>
+            <div class="world-dust-trail"></div>
+          </div>
+
+          <div class="ride-rig" id="rideRig">
+            <div class="dust-burst" id="dustBurst">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="horse-headline">
+              <div class="horse-neck left" id="horseNeckLeft"></div>
+              <div class="horse-neck right" id="horseNeckRight"></div>
+              <div class="horse-face" id="horseFace">
+                <div class="horse-face-core"></div>
+                <div class="horse-face-mark"></div>
+              </div>
+              <div class="horse-ears" id="horseEars">
+                <span class="ear ear-left"></span>
+                <span class="ear ear-right"></span>
+              </div>
+              <div class="horse-mane" id="horseMane"></div>
+            </div>
+            <div class="rein-view">
+              <img
+                class="rider-pose-image"
+                id="riderPoseImage"
+                src="./assets/images/rider-idle-hold.png"
+                alt="骑手第一人称缰绳视角"
+              />
+              <div class="hand left" id="leftHand"></div>
+              <div class="hand right" id="rightHand"></div>
+              <div class="rein left" id="leftRein"></div>
+              <div class="rein right" id="rightRein"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="battle-assist-toggle" id="battleAssistToggleHint">V 显示辅助面板</div>
+
+        <div class="battle-bottom-ui" id="battleAssistPanel">
+          <div class="mini-camera-box">
+            <video id="videoMini" autoplay playsinline muted></video>
+            <canvas id="miniCanvas"></canvas>
+            <div class="camera-placeholder mini" id="miniCameraPlaceholder">当前局使用键盘兜底输入。</div>
+            <div class="mini-status" id="liveActionText">当前识别动作：未检测</div>
+          </div>
+
+          <div class="panel battle-side-panel">
+            <div class="battle-bottom-grid">
+              <div class="card small-card">
+                <div class="section-label">动作映射</div>
+                <div class="info-list compact">
+                  <div class="info-item">双手稳绳：双手平放桌面，应对平静观察</div>
+                  <div class="info-item">左手拉绳：左手举起，应对向左甩动</div>
+                  <div class="info-item">右手拉绳：右手举起，应对向右甩动</div>
+                  <div class="info-item">双手拉绳：双手举起，应对前冲 / 重踏 / 后仰 / 躁动</div>
+                </div>
+              </div>
+              <div class="card small-card mono">
+                <div class="section-label">实时调试</div>
+                <pre id="battleDebugText">等待开始…</pre>
+              </div>
+            </div>
+            <div class="controls-row">
+              <span class="kbd">0</span>
+              <span class="kbd">1</span>
+              <span class="kbd">2</span>
+              <span class="kbd">3</span>
+              <span class="kbd">V</span>
+              <span class="tiny-text">0 是双手稳绳，1 / 2 / 3 是三种拉绳动作；按 P 暂停，按 V 显示或隐藏辅助面板。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="center-wrap">
+        <div class="panel result-panel">
+          <div class="section-label">结算</div>
+          <h2 class="result-title" id="resultTitle">驯服成功</h2>
+          <p class="subtitle" id="resultDesc">你成功撑过了烈马的全部爆发。</p>
+
+          <div class="result-top">
+            <div id="resultHorseCard"></div>
+
+            <div class="result-summary">
+              <div class="capture-banner hidden" id="resultFirstCapture">新伙伴加入马厩</div>
+              <div class="result-grid">
+                <div class="metric"><div>坚持时间</div><div class="v" id="metricTime">45.0s</div></div>
+                <div class="metric"><div>最佳连对</div><div class="v" id="metricCombo">0</div></div>
+                <div class="metric"><div>总成功次数</div><div class="v" id="metricCorrect">0</div></div>
+                <div class="metric"><div>最危险阶段</div><div class="v" id="metricDanger">前段</div></div>
+                <div class="metric"><div>评级</div><div class="v" id="metricRank">A</div></div>
+              </div>
+
+              <div class="card result-review-card">
+                <div class="section-label">本局回顾</div>
+                <div id="battleLogText" class="review-text">等待结果…</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="retryBtn">再来一局</button>
+            <button class="btn secondary" id="goHomeBtn">返回首页</button>
+            <button class="btn ghost" id="resultStableBtn">查看马厩</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="loading-overlay hidden" id="loadingOverlay" aria-live="polite" aria-busy="true">
+    <div class="loading-panel">
+      <div class="loading-scene">
+        <div class="loading-sun"></div>
+        <div class="loading-ground"></div>
+        <div class="loading-dust"></div>
+        <div class="running-horse">
+          <div class="rh-tail"></div>
+          <div class="rh-body"></div>
+          <div class="rh-neck"></div>
+          <div class="rh-head"></div>
+          <div class="rh-mane"></div>
+          <div class="rh-ear ear-a"></div>
+          <div class="rh-ear ear-b"></div>
+          <div class="rh-leg leg-a"></div>
+          <div class="rh-leg leg-b"></div>
+          <div class="rh-leg leg-c"></div>
+          <div class="rh-leg leg-d"></div>
+        </div>
+      </div>
+      <div class="loading-copy">
+        <div class="section-label">AI Loading</div>
+        <h3 id="loadingTitle">匹配马中…</h3>
+        <p id="loadingDesc">烈马正在穿过沙地赶来，请稍候。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="stableModal">
+    <div class="modal-backdrop" id="stableBackdrop"></div>
+    <div class="modal-panel panel">
+      <div class="section-head">
+        <div>
+          <div class="section-label">我的马厩</div>
+          <h3>已收集烈马</h3>
+          <p class="subtitle slim" id="stableCountLabel">0 匹烈马正在等待下一次上马。</p>
+        </div>
+        <div class="modal-actions">
+          <div class="progress-pill" id="stableProgressLabel">0 / 120</div>
+          <button class="btn ghost small-btn" id="closeStableBtn">关闭</button>
+        </div>
+      </div>
+
+      <div class="stable-empty hidden" id="stableEmpty">
+        还没有驯服成功的烈马。去完成第一场挑战，把第一匹伙伴带回来吧。
+      </div>
+      <div class="stable-grid" id="stableGrid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

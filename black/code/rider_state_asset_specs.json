@@ -1,0 +1,40 @@
+{
+  "rider_states": [
+    {
+      "id": "rider-001",
+      "name": "马头朝左-向右纠正",
+      "state_key": "counter_right_pull",
+      "horse_color": "黑色",
+      "horse_breed": "弗里斯兰马",
+      "rarity_grade": "S级极稀有",
+      "temperament": "爆发型",
+      "rider_action": "烈马正在向左侧挣扎，马头明显朝左偏转。驯马师已经骑在马背上，双手向反方向也就是向右侧用力拉缰绳，试图把马头纠正回正中",
+      "scene_hint": "开阔草原驯马场",
+      "usage": "马头朝左时切换，表现向右纠正"
+    },
+    {
+      "id": "rider-002",
+      "name": "马头朝右-向左纠正",
+      "state_key": "counter_left_pull",
+      "horse_color": "黑色",
+      "horse_breed": "弗里斯兰马",
+      "rarity_grade": "S级极稀有",
+      "temperament": "爆发型",
+      "rider_action": "烈马正在向右侧挣扎，马头明显朝右偏转。驯马师已经骑在马背上，双手向反方向也就是向左侧用力拉缰绳，试图把马头纠正回正中",
+      "scene_hint": "开阔草原驯马场",
+      "usage": "马头朝右时切换，表现向左纠正"
+    },
+    {
+      "id": "rider-003",
+      "name": "前冲过快-上提后拽",
+      "state_key": "lift_back_brake",
+      "horse_color": "黑色",
+      "horse_breed": "弗里斯兰马",
+      "rarity_grade": "S级极稀有",
+      "temperament": "爆发型",
+      "rider_action": "烈马奔跑速度过快，正在强力前冲。驯马师已经骑在马背上，双手同时上提缰绳并向身体后方用力拽，马头被明显向上拉起，形成强制减速和制动感",
+      "scene_hint": "开阔草原驯马场",
+      "usage": "前冲过快时切换，表现上提后拽制动"
+    }
+  ]
+}

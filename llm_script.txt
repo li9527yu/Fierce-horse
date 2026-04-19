@@ -1,0 +1,5 @@
+PORT=8091 \
+OPENROUTER_API_KEY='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' \
+OPENROUTER_BASE_URL='https://openrouter.ai/api/v1' \
+OPENROUTER_MODEL='deepseek/deepseek-v3.2' \
+node server.js
